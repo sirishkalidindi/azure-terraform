@@ -1,0 +1,49 @@
+Prerequisites & Dependencies
+    1. Azure Subscription
+       You must have Contributor access on the subscription (Owner only if SPN creation is required)
+    2. Create Service Principal (SPN)
+       Option A – Create from Azure Portal (Recommended)
+            Azure Portal → Microsoft Entra ID
+            App registrations → New registration
+                Name: azdo-terraform-spn
+            Supported account type: Single tenant
+            Click Register
+        Note:
+            Application (client) ID
+            Directory (tenant) ID
+            Create Client Secret
+            Certificates & secrets → New client secret
+            Copy Secret Value immediately
+        Assign Role to SPN
+            Azure Portal → Subscriptions
+            Select your subscription
+            Access Control (IAM) → Add role assignment
+            Role: Contributor
+            Assign access to: User, group, or service principal
+            Select: azdo-terraform-spn
+            Save
+    3. Create Azure DevOps Service Connection
+            Azure DevOps → Project Settings
+            Service connections → New
+            Choose Azure Resource Manager
+            Authentication: Service principal (manual)
+        Fill:
+            Subscription ID
+            Subscription name
+            Tenant ID
+            Client ID
+            Client Secret
+        Name it:
+            azdo-terraform-conn
+    ✅ Grant access permission to all pipelines
+    4. Install Terraform on Azure DevOps Agent
+        Microsoft-hosted agents already have Terraform, but we’ll ensure version control.
+
+2️⃣ Repository Structure
+azure-vm-deployment/
+├── terraform/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── terraform.tfvars
+│   └── outputs.tf
+└── azure-pipelines.yml
